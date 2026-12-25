@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Goa live alerts</title>
+<meta name="claude:search" content="A prototype of a role-based live alert app for Goa, India, filled with sample data. It opens on a start screen where a person picks a user: tourist, resident, field officer, desk officer, nodal officer, control room or senior official. Public and field users get a phone-style app with a map, alerts and reporting; departments get desktop consoles with report queues, approvals and a statewide map. Also known as an incident map, citizen reporting demo or alert console.">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<!-- Start screen: pick a user -->
+<div id="start">
+  <svg id="heromap" aria-hidden="true"></svg>
+  <div class="start-inner">
+    <header class="hero">
+      <p class="badge">Prototype with sample data. Not an official service.</p>
+      <h1>Goa Live Alerts</h1>
+      <p class="tagline">Everything happening around you, on one map, from the departments responsible.</p>
+    </header>
+    <section class="chooser" aria-labelledby="chooseTitle">
+      <h2 id="chooseTitle">Choose a user to open their app</h2>
+      <div id="roles"></div>
+    </section>
+  </div>
+</div>
+
+<!-- The app for the chosen user -->
+<div id="app" hidden>
+  <div class="demobar">
+    <button type="button" class="back" data-act="home"></button>
+    <label for="role">Viewing as</label>
+    <select id="role"></select>
+    <label for="dept" id="deptLbl">Department</label>
+    <select id="dept"></select>
+    <span class="spacer"></span>
+    <span class="sample">Sample data</span>
+    <button type="button" id="reset" class="back">Reset demo</button>
+  </div>
+  <div id="shell"></div>
+</div>
+
+<div id="park" hidden><div id="map"></div></div>
+<div id="pickhint" hidden>Tap the map to set the location</div>
+<div id="toast" role="status"></div>
+<div id="modal" hidden></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
